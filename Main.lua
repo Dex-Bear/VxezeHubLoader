@@ -1,6 +1,5 @@
 local Games = {
-    [""] = { 994732206, 2753915549, 85211729168715, 4442272183, 79091703265657, 7449423635, 100117331123089, 73902483975735 },
-    ["ann2wv6ryq4fqbsucahc9ti4z214aau5"] = { 10774764208, 127888232241302 },
+    ["ann2wv6ryq4fqbsucahc9ti4z214aau5"] = { 10774764208, 127888232241302 }, -- Anime Pixel Legends
 }
 
 local Pid, Uid = game.PlaceId, game.GameId
