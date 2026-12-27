@@ -12,7 +12,6 @@ if Uid == 0 then
 end
 
 local Supported = false
-
 for Id, List in pairs(Games) do
     if table.find(List, Pid) or table.find(List, Uid) then
         Supported = true
