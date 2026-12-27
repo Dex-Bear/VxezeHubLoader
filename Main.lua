@@ -1,19 +1,27 @@
-local Games = {
+local game = {
     ["ann2wv6ryq4fqbsucahc9ti4z214aau5"] = { 10774764208, 127888232241302 }, -- Anime Pixel Legends
     ["551g7j16woq1wq4dy7z3esg5kd2ju424"] = { 3183403065, 8304191830, 8349889591, 10098525303, 11492802760, 14229762361, 14229839966, 14918509670 }, -- Anime Adventures
     ["5782wio6pzcv40ezu2oaty96z8n87q77"] = { 994732206, 2753915549, 85211729168715, 4442272183, 79091703265657, 7449423635, 100117331123089, 73902483975735 } -- Blox Fruits
 }
 
-local Pid, Uid = game.PlaceId, game.GameId
-if Uid == 0 then
+local pid, uid = game.PlaceId, game.GameId
+if uid == 0 then
     pcall(function()
-        Uid = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. Pid .. "/universe")).universeId
+        uid = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. pid .. "/universe")).universeId
     end)
 end
 
+local supported = false
 for Id, List in pairs(Games) do
-    if table.find(List, Pid) or table.find(List, Uid) then
+    if table.find(List, pid) or table.find(List, uid) then
+        supported = true
         loadstring(game:HttpGet("https://api.vxezehub.xyz/files/v3/loaders/" .. Id .. ".lua"))()
         break
     end
+end
+
+if not supported then
+    pcall(function()
+        game:GetService("Players").LocalPlayer:Kick("[ LCR ] This game is not supported!")
+    end)
 end
