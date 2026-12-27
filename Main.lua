@@ -11,6 +11,8 @@ if Uid == 0 then
     end)
 end
 
+if type(Games) ~= "table" then Games = {} end
+
 local Supported = false
 for Id, List in pairs(Games) do
     if table.find(List, Pid) or table.find(List, Uid) then
