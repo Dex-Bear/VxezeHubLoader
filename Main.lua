@@ -6,22 +6,37 @@ local Games = {
 
 local Pid, Uid = game.PlaceId, game.GameId
 if Uid == 0 then
-    pcall(function()
-        Uid = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. Pid .. "/universe")).universeId
+    local OkU, ResU = pcall(function()
+        return game:GetService("HttpService"):JSONDecode(game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. Pid .. "/universe")).universeId
     end)
+    if OkU and type(ResU) == "number" then
+        Uid = ResU
+    end
 end
 
 local Supported = false
-for Id, List in pairs(Games) do
+for Id, List in Games do
     if table.find(List, Pid) or table.find(List, Uid) then
         Supported = true
-        loadstring(game:HttpGet("https://api.vxezehub.xyz/files/v3/loaders/" .. Id .. ".lua"))()
+        local LoadFn = loadstring or load
+        local OkR, Body = pcall(function()
+            return game:HttpGet("https://api.vxezehub.xyz/files/v4/loaders/" .. Id .. ".lua?t=" .. os.time())
+        end)
+        if OkR and type(Body) == "string" and #Body > 0 and type(LoadFn) == "function" then
+            local Fn = LoadFn(Body)
+            if type(Fn) == "function" then
+                Fn()
+            end
+        end
         break
     end
 end
 
 if not Supported then
     pcall(function()
-        game:GetService("Players").LocalPlayer:Kick("[ LCR ] This game is not supported!")
+        local Plr = game:GetService("Players").LocalPlayer
+        if Plr then
+            Plr:Kick("[ LCR ] This game is not supported!")
+        end
     end)
 end
