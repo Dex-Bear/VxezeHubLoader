@@ -20,7 +20,7 @@ for Id, List in Games do
         Supported = true
         local LoadFn = loadstring or load
         local OkR, Body = pcall(function()
-            return game:HttpGet("https://api.vxezehub.xyz/files/v4/loaders/" .. Id .. ".lua?t=" .. os.time())
+            return game:HttpGet("https://api.vxezehub.xyz/files/v3/loaders/" .. Id .. ".lua?t=" .. os.time())
         end)
         if OkR and type(Body) == "string" and #Body > 0 and type(LoadFn) == "function" then
             local Fn = LoadFn(Body)
